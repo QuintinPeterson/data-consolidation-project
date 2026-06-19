@@ -1,0 +1,28 @@
+# Data — never commit the dataset or generated DB
+data/
+*.xlsx
+*.csv
+*.db
+*.sqlite
+*.sqlite3
+*.parquet
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# OS noise (you'll hit both)
+.DS_Store          # macOS
+Thumbs.db          # Windows
+desktop.ini        # Windows
+
+# Editor
+.vscode/
+.idea/
