@@ -1,21 +1,16 @@
-"""
-download_data.py — fetches the UCI Online Retail II dataset.
+"""Download the UCI Online Retail II dataset into data/.
 
-Run once on each machine after cloning:
-    python download_data.py
-
-Raw data is intentionally NOT tracked in Git (see .gitignore),
-so this script is how the pipeline stays reproducible across machines.
+The raw data isn't in Git, so run this once after cloning:
+    python src/download_data.py
 """
 
 from pathlib import Path
 import ssl
 import urllib.request
 import zipfile
+
 import certifi
 
-# Resolve paths relative to this file — same pattern as your clean.py fix,
-# so it works no matter which directory you run it from.
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / "data"
 XLSX_PATH = DATA_DIR / "online_retail_II.xlsx"
@@ -26,13 +21,12 @@ URL = "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip"
 
 def main():
     if XLSX_PATH.exists():
-        print(f"Dataset already present at {XLSX_PATH} — nothing to do.")
+        print(f"Dataset already present at {XLSX_PATH}")
         return
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-    # certifi provides a valid CA bundle, which fixes the macOS
-    # Python 3.11 SSL certificate error you ran into earlier.
+    # Some Python installs on macOS have no certificates of their own
     ctx = ssl.create_default_context(cafile=certifi.where())
 
     print(f"Downloading from {URL} ...")

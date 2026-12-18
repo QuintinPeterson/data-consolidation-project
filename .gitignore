@@ -1,4 +1,4 @@
-# Data — never commit the dataset or generated DB
+# Data: never commit the dataset or the generated database
 data/
 *.xlsx
 *.csv
@@ -14,14 +14,15 @@ __pycache__/
 venv/
 env/
 .ipynb_checkpoints/
+.pytest_cache/
 
 # Streamlit
 .streamlit/secrets.toml
 
-# OS noise (you'll hit both)
-.DS_Store          # macOS
-Thumbs.db          # Windows
-desktop.ini        # Windows
+# macOS and Windows
+.DS_Store
+Thumbs.db
+desktop.ini
 
 # Editor
 .vscode/
